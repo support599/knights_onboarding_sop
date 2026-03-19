@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knight Global Markets — Onboarding SOP</title>
+  <style>
+    :root {
+      --navy: #1a2744;
+      --green: #0d5c3d;
+      --green-light: #e8f5ef;
+      --gray-100: #f5f5f5;
+      --gray-200: #eaeaea;
+      --gray-600: #555;
+      --gray-800: #333;
+      --white: #fff;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+      --radius: 12px;
+      --max-width: 720px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--gray-800);
+      background: var(--gray-100);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.25rem;
+      padding-bottom: 3rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #2a3f5f 100%);
+      color: var(--white);
+      padding: 2rem 1.25rem;
+      margin: -1.25rem -1.25rem 2rem -1.25rem;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    header h1 {
+      margin: 0 0 0.25rem 0;
+      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    nav {
+      background: var(--white);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    nav h2 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1rem;
+      color: var(--gray-600);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    nav ol {
+      margin: 0;
+      padding-left: 1.25rem;
+      columns: 1;
+    }
+
+    @media (min-width: 480px) {
+      nav ol { columns: 2; }
+    }
+
+    nav li {
+      margin-bottom: 0.35rem;
+    }
+
+    nav a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .step {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      scroll-margin-top: 1rem;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      background: var(--green-light);
+      border-left: 4px solid var(--green);
+    }
+
+    .step-num {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .step-body {
+      padding: 1.25rem;
+    }
+
+    .step-body p {
+      margin: 0 0 0.75rem 0;
+      color: var(--gray-800);
+    }
+
+    .step-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-body ul, .step-body ol {
+      margin: 0.5rem 0 1rem 1.25rem;
+      padding: 0;
+    }
+
+    .step-body li {
+      margin-bottom: 0.35rem;
+    }
+
+    .step-body .link-external {
+      color: var(--green);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .step-body .link-external:hover {
+      text-decoration: underline;
+    }
+
+    .step-img-wrap {
+      margin: 1rem 0 0 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+
+    .step-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
+
+    .tip {
+      background: #fef9e7;
+      border-left: 4px solid #c9a227;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0 0 0;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .tip strong {
+      color: #7d5a00;
+    }
+
+    .callout {
+      padding: 0.875rem 1rem;
+      margin: 0 0 1rem 0;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      border: 1px solid var(--gray-200);
+      color: var(--gray-800);
+    }
+
+    .callout--important {
+      background: #f0f5fa;
+      border-color: #c8dae8;
+    }
+
+    .callout--important strong {
+      color: var(--navy);
+    }
+
+    .callout--bank {
+      background: #f7f9fc;
+      border-color: #dce2ea;
+    }
+
+    .callout--bank strong {
+      color: #3d5a73;
+    }
+
+    .callout a {
+      color: var(--green);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .callout a:hover {
+      text-decoration: underline;
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.25rem;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(13, 92, 61, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .back-top:hover {
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Knight Global Markets</h1>
+      <p>Onboarding — Step-by-step guide</p>
+    </header>
+
+    <nav>
+      <h2>Quick navigation</h2>
+      <ol>
+        <li><a href="#step1">Create your account</a></li>
+        <li><a href="#step2">Begin account verification</a></li>
+        <li><a href="#step3">Complete identity verification</a></li>
+        <li><a href="#step4">Open a real trading account</a></li>
+        <li><a href="#step5">Select the Pro account type</a></li>
+        <li><a href="#step6">Configure your trading account</a></li>
+        <li><a href="#step7">Initiate a deposit</a></li>
+        <li><a href="#step8">Select the Fedwire payment method</a></li>
+        <li><a href="#step9">Complete Deposit Ticket</a></li>
+        <li><a href="#step10">Confirm your deposit with wire proof</a></li>
+        <li><a href="#step11">Crediting timeline and support</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section class="step" id="step1">
+        <div class="step-header">
+          <span class="step-num">1</span>
+          <h2 class="step-title">Create your account</h2>
+        </div>
+        <div class="step-body">
+          <p>Go to the registration page and create your Knight Global Markets account.</p>
+          <ul>
+            <li>Open <a href="https://secure.knightmarkets.com/register" class="link-external" target="_blank" rel="noopener noreferrer">https://secure.knightmarkets.com/register</a> in your browser.</li>
+            <li>Enter your <strong>full name</strong>, <strong>email</strong>, and create a <strong>password</strong> that meets the requirements (8–15 characters, upper & lower case, number, special character).</li>
+            <li>Optionally enter an <strong>invite code</strong> if you have one.</li>
+            <li>Click <strong>Continue</strong>. If you already have an account, use <strong>Login now</strong> instead.</li>
+          </ul>
+          <div class="step-img-wrap">
+            <img src="assets/step1.png" alt="Create your account — registration form" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step2">
+        <div class="step-header">
+          <span class="step-num">2</span>
+          <h2 class="step-title">Begin account verification</h2>
+        </div>
+        <div class="step-body">
+          <p>Verification is required. Start it from your profile menu.</p>
+          <ul>
+            <li>In the <strong>top right</strong>, click your <strong>profile icon</strong> (circle with person silhouette).</li>
+            <li>In the dropdown, click <strong>Verification</strong> (marked as <strong>Required</strong>).</li>
+          </ul>
+          <div class="step-img-wrap">
+            <img src="assets/step2.png" alt="Profile menu — select Verification" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step3">
+        <div class="step-header">
+          <span class="step-num">3</span>
+          <h2 class="step-title">Complete identity verification</h2>
+        </div>
+        <div class="step-body">
+          <p>In <strong>Settings → Verification</strong>, complete all three steps in order.</p>
+          <ul>
+            <li><strong>Step 1 — Personal details:</strong> Confirm your details (shown as “Confirmed” when done).</li>
+            <li><strong>Step 2 — Government-issued ID:</strong> Upload your ID document (expand this section to upload).</li>
+            <li><strong>Step 3 — Proof of residence:</strong> Unlocks after Step 2 is verified; then upload your proof.</li>
+          </ul>
+          <p>Your status will show progress (e.g. 1/3 steps complete). Finish all three to get full verification.</p>
+          <div class="step-img-wrap">
+            <img src="assets/step3.png" alt="Verification steps — Personal details, ID, Proof of residence" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step4">
+        <div class="step-header">
+          <span class="step-num">4</span>
+          <h2 class="step-title">Open a real trading account</h2>
+        </div>
+        <div class="step-body">
+          <p>Open your first real trading account from the dashboard.</p>
+          <ul>
+            <li>In the <strong>left sidebar</strong>, click <strong>My accounts</strong>.</li>
+            <li>Make sure the <strong>Real</strong> tab is selected.</li>
+            <li>Click the green <strong>Open Real Account</strong> button in the center.</li>
+          </ul>
+          <div class="step-img-wrap">
+            <img src="assets/step4.png" alt="My accounts — Open Real Account" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step5">
+        <div class="step-header">
+          <span class="step-num">5</span>
+          <h2 class="step-title">Select the Pro account type</h2>
+        </div>
+        <div class="step-body">
+          <p>On the <strong>Open account</strong> screen, pick your account type.</p>
+          <ul>
+            <li>Under <strong>Available Account Types</strong>, select <strong>Pro</strong> (Professional Account — 0.0 pips spread, $7.00/Lot commission).</li>
+            <li>Click the green <strong>Continue</strong> button at the bottom.</li>
+          </ul>
+          <div class="step-img-wrap">
+            <img src="assets/step5.png" alt="Select Pro account type and Continue" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step6">
+        <div class="step-header">
+          <span class="step-num">6</span>
+          <h2 class="step-title">Configure your trading account</h2>
+        </div>
+        <div class="step-body">
+          <p>Fill in the account setup form and create the account.</p>
+          <ul>
+            <li>Keep <strong>Real</strong> selected (or choose Demo if you prefer).</li>
+            <li>Choose <strong>Currency</strong> (e.g. USD).</li>
+            <li>Optionally add an <strong>Account nickname</strong>.</li>
+            <li>Set <strong>Leverage</strong> (e.g. 1:200).</li>
+            <li>Select <strong>Platform</strong> (e.g. MetaTrader 5).</li>
+            <li>Create a <strong>Trading password</strong> that meets the listed rules.</li>
+            <li>Click <strong>Create account</strong>.</li>
+          </ul>
+          <div class="step-img-wrap">
+            <img src="assets/step6.png" alt="Set up your account — currency, leverage, platform, password" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step7">
+        <div class="step-header">
+          <span class="step-num">7</span>
+          <h2 class="step-title">Initiate a deposit</h2>
+        </div>
+        <div class="step-body">
+          <p>After the account is created, go to My accounts and start a deposit.</p>
+          <ul>
+            <li>In <strong>My accounts</strong> (Real tab), find your new account by its <strong>account number</strong> (e.g. 100561).</li>
+            <li>On that account card, click the <strong>Deposit</strong> button.</li>
+          </ul>
+          <div class="step-img-wrap">
+            <img src="assets/step7.png" alt="My accounts — account number and Deposit button" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step8">
+        <div class="step-header">
+          <span class="step-num">8</span>
+          <h2 class="step-title">Select the Fedwire payment method</h2>
+        </div>
+        <div class="step-body">
+          <p>On the Deposit page, choose how you want to fund your account.</p>
+          <ul>
+            <li>Under <strong>All payment methods</strong>, select <strong>Fedwire — Mercury Via Emerald Stream Capital</strong> (1–3 working days, $0.00 fee, 50–500,000 USD).</li>
+            <li>Tap or click that card to continue.</li>
+          </ul>
+          <div class="step-img-wrap">
+            <img src="assets/step8.png" alt="Deposit — Fedwire payment method" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step9">
+        <div class="step-header">
+          <span class="step-num">9</span>
+          <h2 class="step-title">Complete Deposit Ticket</h2>
+        </div>
+        <div class="step-body">
+          <p>Complete your deposit ticket before sending the wire.</p>
+          <ul>
+            <li>Under <strong>Deposit to</strong>, select <strong>Trading Account</strong>.</li>
+            <li>In <strong>Select trading account</strong>, choose your account (e.g. metatrader5 100561).</li>
+            <li>Enter the amount you will deposit in <strong>You deposit</strong> (within 50–500,000 USD). You can use the quick amounts or type a value.</li>
+            <li>Click <strong>Continue</strong> to go to the next screen.</li>
+          </ul>
+          <p class="callout callout--important"><strong>Important:</strong> Submitting this deposit ticket does not complete your wire or your deposit—it does not send any money from your bank. After this step, you must still contact your bank or visit a branch to initiate the actual wire using the payment details on the next screen.</p>
+          <div class="step-img-wrap">
+            <img src="assets/step9.png" alt="Deposit form — Trading Account, amount, Continue" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step10">
+        <div class="step-header">
+          <span class="step-num">10</span>
+          <h2 class="step-title">Confirm your deposit with wire proof</h2>
+        </div>
+        <div class="step-body">
+          <p>Use the payment details to send your wire through your bank, then upload proof to complete your deposit.</p>
+          <ul>
+            <li>Use the Payment details on the right to initiate the wire transfer through your bank (online, by phone, or at a branch).</li>
+            <li>Use the bank name, routing number, account number, and reference exactly as shown.</li>
+            <li>Keep your payment receipt or confirmation once the wire is sent.</li>
+            <li>After the wire is sent, upload a screenshot or photo of the outbound wire confirmation (PNG, JPG, JPEG, WEBP, GIF, up to 10MB).</li>
+            <li>Click <strong>Submit Deposit</strong> to finalize the process. Processing usually takes 1–3 working days.</li>
+          </ul>
+          <p class="callout callout--bank"><strong>Bank notice:</strong> Your bank may ask additional questions or display a warning before approving the wire. This is normal for security and compliance purposes. You can confirm that this is a self-initiated transfer to fund your own trading account and that you authorize the transaction.</p>
+          <div class="step-img-wrap">
+            <img src="assets/step10.png" alt="Upload deposit proof and Submit Deposit" loading="lazy">
+          </div>
+          <p class="tip"><strong>Tip:</strong> Use your client name as the reference when sending the wire so it can be matched to your account.</p>
+        </div>
+      </section>
+
+      <section class="step" id="step11">
+        <div class="step-header">
+          <span class="step-num">11</span>
+          <h2 class="step-title">Crediting timeline and support</h2>
+        </div>
+        <div class="step-body">
+          <p>When you’ve finished the steps above—wire sent, proof uploaded, and <strong>Submit Deposit</strong> completed—Knight Markets will review and approve your deposit. Approval confirms that your transfer matches your ticket and documentation.</p>
+          <p>After approval, the deposit is credited to your trading account. In most cases you’ll see the funds reflected in your balance within <strong>24–48 hours</strong>. Exact timing can vary slightly depending on how your bank posts the wire.</p>
+          <p class="callout callout--bank"><strong>Don’t see your funds after 48 hours?</strong> Email <a href="mailto:support@knightmarkets.com">support@knightmarkets.com</a> or contact your <strong>onboarding account specialist</strong> so we can check status and help resolve any hold-ups.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© Knight Global Markets · Onboarding SOP</p>
+    </footer>
+  </div>
+
+  <a class="back-top" href="#" title="Back to top">↑</a>
+
+  <script>
+    document.querySelector('.back-top').addEventListener('click', function(e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
